@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CSV // Merger: the window, played back</title>
+<!-- capture_demo.py films this page. It plays the part "window" of runs.tsv, the recording of one real run of CSV Merger.bat:
+     show(t) puts on the screen what the window showed t seconds after it opened. Nothing is typed here by hand.
+     In runs.tsv, \x0c clears the screen, \x03 ends a line that waits for an answer, \x04 starts the line that replaces it,
+     \x01 and \x02 stand around what was typed, and the line that starts with \x05 is the name of what was started. -->
+<style>
+  @font-face { font-family: 'DM Mono'; font-weight: 400; src: url(vendor/fonts/DMMono-Regular.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 500; src: url(vendor/fonts/DMMono-Medium.ttf); }
+  html, body { margin: 0; background: #0a0507; }
+  .frame { position: relative; width: 1200px; height: 720px; overflow: hidden;
+    background: radial-gradient(900px 420px at 50% 104%, rgba(226,86,127,.30), transparent 70%), linear-gradient(180deg, #0a0507 0%, #170a10 70%, #0b0508 100%); }
+  .win { position: absolute; left: 44px; right: 44px; top: 32px; bottom: 32px; border-radius: 14px; overflow: hidden; background: #0d0709;
+    box-shadow: 0 0 0 1.5px rgba(244,128,166,.40), 0 30px 60px -20px #000, 0 0 110px -20px rgba(226,86,127,.60); }
+  .bar { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: linear-gradient(180deg, #2b131c, #1b0c12); border-bottom: 1px solid rgba(244,128,166,.22); }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; background: #4a2835; flex: none; }
+  .bar i:first-child { background: #e2567f; box-shadow: 0 0 8px #e2567f; }
+  .bar span { margin-left: 10px; font: 500 13px/1 'DM Mono', monospace; color: #e6bccb; }
+  .bar em { margin-left: auto; font: 500 13px/1 'DM Mono', monospace; font-style: normal; color: #9a7684; }
+  .screen { position: absolute; left: 0; right: 0; top: 35px; bottom: 0; overflow: hidden; }
+  pre { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 14px 24px 16px; font: 400 15px/21px 'DM Mono', monospace; color: #f1e4ea; white-space: pre; }
+  pre.top { bottom: auto; top: 0; }
+  pre u { text-decoration: none; color: #ff8fb3; }
+  pre b { font-weight: 500; color: #fff; }
+  pre s { text-decoration: none; color: #7fe0a2; }
+  pre i { font-style: normal; color: #8c7480; }
+  pre .cursor { display: inline-block; width: 9px; height: 17px; vertical-align: -3px; background: #ff8fb3; }
+</style>
+</head>
+<body>
+<div class="frame"><div class="win">
+  <div class="bar"><i></i><i></i><i></i><span id="name"></span><em id="clock"></em></div>
+  <div class="screen"><pre id="out"></pre></div>
+</div></div>
+<script type="module">
+  import { paint } from './paint.js';
+  const rows = (await (await fetch('runs.tsv')).text()).replace(/\n$/, '').split('\n').map(l => l.split('\t')).filter(r => r[0] === 'window').map(r => [+r[1], r[2]]);
+  const out = document.getElementById('out'), screen = out.parentElement, clock = document.getElementById('clock');
+  document.getElementById('name').textContent = rows[0][1].slice(1);
+  window.length = rows[rows.length - 1][0];
+  window.show = t => {
+    let lines = [];
+    for (const [at, text] of rows) {
+      if (at > t) break;
+      if (text[0] === '\x05') continue;
+      if (text === '\x0c') lines = [];
+      else if (text[0] === '\x04') lines[lines.length - 1] = text.slice(1);
+      else lines.push(text);
+    }
+    const waiting = lines.length && lines[lines.length - 1].endsWith('\x03');
+    out.innerHTML = lines.map(paint).join('\n') + (waiting && Math.floor(t * 2) % 2 === 0 ? '<span class="cursor"></span>' : '');
+    out.className = out.offsetHeight < screen.clientHeight ? 'top' : '';     // fill from the top, then scroll like a window does
+    clock.textContent = Math.min(t, window.length).toFixed(1) + ' s';
+  };
+  window.show(0);
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

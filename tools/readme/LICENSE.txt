@@ -1,0 +1,8 @@
+The drawings in this folder are not under the MIT licence of this repository.
+
+hero.html, hero.js, type.html, tiles.html and demo.html draw the top hat, the table, the sheets, the tiles and the window of
+the film. They belong to Ringmast4r: you may read them and learn from them, but please don't use the drawings for anything else.
+
+The scripts here (the Python files and paint.js) are under the MIT licence, like the rest of the repository. runs.tsv and
+runs.json are what the tool printed and what was measured when record_runs.py ran it. three.js and the typefaces in vendor/
+come with their own licences, which are next to them.

@@ -1,0 +1,369 @@
+merge	0.000	python csv_merger.py -d orders -o merged.csv -v
+merge	0.180	[*] Found 12 CSV files in directory
+merge	0.180	
+merge	0.180	[*] Starting merge operation...
+merge	0.180	[*] Total files to process: 12
+merge	0.180	
+merge	0.181	[1/12] Processing: orders_2026-01.csv
+merge	0.182	    [+] Header: order_id, date, store, item, qty...
+merge	1.355	    [+] Added 100000 rows
+merge	1.355	[2/12] Processing: orders_2026-02.csv
+merge	2.315	    [+] Added 100000 rows
+merge	2.315	[3/12] Processing: orders_2026-03.csv
+merge	3.528	    [+] Added 100000 rows
+merge	3.528	[4/12] Processing: orders_2026-04.csv
+merge	5.405	    [+] Added 100000 rows
+merge	5.405	[5/12] Processing: orders_2026-05.csv
+merge	6.110	    [+] Added 100000 rows
+merge	6.110	[6/12] Processing: orders_2026-06.csv
+merge	6.857	    [+] Added 100000 rows
+merge	6.857	[7/12] Processing: orders_2026-07.csv
+merge	7.553	    [+] Added 100000 rows
+merge	7.553	[8/12] Processing: orders_2026-08.csv
+merge	8.258	    [+] Added 100000 rows
+merge	8.258	[9/12] Processing: orders_2026-09.csv
+merge	9.138	    [+] Added 100000 rows
+merge	9.138	[10/12] Processing: orders_2026-10.csv
+merge	10.116	    [+] Added 100000 rows
+merge	10.116	[11/12] Processing: orders_2026-11.csv
+merge	11.351	    [+] Added 100000 rows
+merge	11.351	[12/12] Processing: orders_2026-12.csv
+merge	12.108	    [+] Added 100000 rows
+merge	12.108	
+merge	12.108	======================================================================
+merge	12.108	   *** MERGE COMPLETE! ***
+merge	12.108	======================================================================
+merge	12.108	
+merge	12.108	   >>> Files processed: 12/12
+merge	12.108	   >>> Total rows merged: 1200000
+merge	12.108	   >>> Output file: merged.csv
+merge	12.108	
+merge	12.108	======================================================================
+look	0.000	head -3 orders/orders_2026-01.csv
+look	0.126	order_id,date,store,item,qty,unit_price,total
+look	0.126	10000000,2026-01-01,Mill Street,lantern,1,18.50,18.50
+look	0.126	10000001,2026-01-01,North Gate,wool blanket,4,41.00,164.00
+look	0.000	head -3 orders/orders_2026-02.csv
+look	0.210	order_id,date,store,item,qty,unit_price,total
+look	0.210	20000000,2026-02-01,North Gate,lantern,1,18.50,18.50
+look	0.210	20000001,2026-02-01,Old Quarry,wool blanket,4,41.00,164.00
+look	0.000	head -3 merged.csv
+look	0.877	order_id,date,store,item,qty,unit_price,total
+look	0.877	10000000,2026-01-01,Mill Street,lantern,1,18.50,18.50
+look	0.877	10000001,2026-01-01,North Gate,wool blanket,4,41.00,164.00
+look	0.000	grep -c '^order_id,' merged.csv
+look	0.696	1
+look	0.000	wc -l < merged.csv
+look	0.543	1200001
+recursive	0.000	ls by_quarter/*/*.csv
+recursive	0.347	by_quarter/q1/orders_2026-01.csv
+recursive	0.347	by_quarter/q1/orders_2026-02.csv
+recursive	0.347	by_quarter/q1/orders_2026-03.csv
+recursive	0.347	by_quarter/q2/orders_2026-04.csv
+recursive	0.347	by_quarter/q2/orders_2026-05.csv
+recursive	0.347	by_quarter/q2/orders_2026-06.csv
+recursive	0.347	by_quarter/q3/orders_2026-07.csv
+recursive	0.347	by_quarter/q3/orders_2026-08.csv
+recursive	0.347	by_quarter/q3/orders_2026-09.csv
+recursive	0.347	by_quarter/q4/orders_2026-10.csv
+recursive	0.347	by_quarter/q4/orders_2026-11.csv
+recursive	0.347	by_quarter/q4/orders_2026-12.csv
+recursive	0.000	python csv_merger.py -d by_quarter -o year.csv --recursive -v
+recursive	0.210	[*] Found 12 CSV files in directory
+recursive	0.210	[*] Recursive mode: searching subdirectories
+recursive	0.210	
+recursive	0.210	[*] Starting merge operation...
+recursive	0.211	[*] Total files to process: 12
+recursive	0.211	
+recursive	0.211	[1/12] Processing: orders_2026-01.csv
+recursive	0.212	    [+] Header: order_id, date, store, item, qty...
+recursive	0.227	    [+] Added 1500 rows
+recursive	0.227	[2/12] Processing: orders_2026-02.csv
+recursive	0.239	    [+] Added 1500 rows
+recursive	0.239	[3/12] Processing: orders_2026-03.csv
+recursive	0.252	    [+] Added 1500 rows
+recursive	0.253	[4/12] Processing: orders_2026-04.csv
+recursive	0.266	    [+] Added 1500 rows
+recursive	0.267	[5/12] Processing: orders_2026-05.csv
+recursive	0.290	    [+] Added 1500 rows
+recursive	0.290	[6/12] Processing: orders_2026-06.csv
+recursive	0.304	    [+] Added 1500 rows
+recursive	0.304	[7/12] Processing: orders_2026-07.csv
+recursive	0.320	    [+] Added 1500 rows
+recursive	0.320	[8/12] Processing: orders_2026-08.csv
+recursive	0.342	    [+] Added 1500 rows
+recursive	0.342	[9/12] Processing: orders_2026-09.csv
+recursive	0.354	    [+] Added 1500 rows
+recursive	0.354	[10/12] Processing: orders_2026-10.csv
+recursive	0.379	    [+] Added 1500 rows
+recursive	0.379	[11/12] Processing: orders_2026-11.csv
+recursive	0.393	    [+] Added 1500 rows
+recursive	0.393	[12/12] Processing: orders_2026-12.csv
+recursive	0.413	    [+] Added 1500 rows
+recursive	0.413	
+recursive	0.413	======================================================================
+recursive	0.413	   *** MERGE COMPLETE! ***
+recursive	0.413	======================================================================
+recursive	0.413	
+recursive	0.413	   >>> Files processed: 12/12
+recursive	0.413	   >>> Total rows merged: 18000
+recursive	0.413	   >>> Output file: year.csv
+recursive	0.413	
+recursive	0.413	======================================================================
+files	0.000	python csv_merger.py south.csv north.csv south.csv -o both.csv -v
+files	0.150	[*] Starting merge operation...
+files	0.150	[*] Total files to process: 2
+files	0.150	
+files	0.150	[1/2] Processing: south.csv
+files	0.151	    [+] Header: order_id, date, store, item, qty...
+files	0.153	    [+] Added 250 rows
+files	0.153	[2/2] Processing: north.csv
+files	0.156	    [+] Added 400 rows
+files	0.157	
+files	0.157	======================================================================
+files	0.157	   *** MERGE COMPLETE! ***
+files	0.157	======================================================================
+files	0.157	
+files	0.157	   >>> Files processed: 2/2
+files	0.157	   >>> Total rows merged: 650
+files	0.157	   >>> Output file: both.csv
+files	0.157	
+files	0.157	======================================================================
+big	0.000	python csv_merger.py -d big -o big.csv -v
+big	0.280	[*] Found 12 CSV files in directory
+big	0.280	
+big	0.280	[*] Starting merge operation...
+big	0.280	[*] Total files to process: 12
+big	0.280	
+big	0.281	[1/12] Processing: orders_2026-01.csv
+big	0.281	    [+] Header: order_id, date, store, item, qty...
+big	6.344	    [+] Added 500000 rows
+big	6.344	[2/12] Processing: orders_2026-02.csv
+big	10.877	    [+] Added 500000 rows
+big	10.877	[3/12] Processing: orders_2026-03.csv
+big	15.290	    [+] Added 500000 rows
+big	15.290	[4/12] Processing: orders_2026-04.csv
+big	22.668	    [+] Added 500000 rows
+big	22.668	[5/12] Processing: orders_2026-05.csv
+big	28.002	    [+] Added 500000 rows
+big	28.002	[6/12] Processing: orders_2026-06.csv
+big	32.949	    [+] Added 500000 rows
+big	32.949	[7/12] Processing: orders_2026-07.csv
+big	40.197	    [+] Added 500000 rows
+big	40.197	[8/12] Processing: orders_2026-08.csv
+big	44.351	    [+] Added 500000 rows
+big	44.351	[9/12] Processing: orders_2026-09.csv
+big	48.715	    [+] Added 500000 rows
+big	48.715	[10/12] Processing: orders_2026-10.csv
+big	53.209	    [+] Added 500000 rows
+big	53.209	[11/12] Processing: orders_2026-11.csv
+big	57.524	    [+] Added 500000 rows
+big	57.524	[12/12] Processing: orders_2026-12.csv
+big	63.436	    [+] Added 500000 rows
+big	63.436	
+big	63.436	======================================================================
+big	63.436	   *** MERGE COMPLETE! ***
+big	63.436	======================================================================
+big	63.436	
+big	63.437	   >>> Files processed: 12/12
+big	63.437	   >>> Total rows merged: 6000000
+big	63.437	   >>> Output file: big.csv
+big	63.437	
+big	63.437	======================================================================
+window	0.000	CSV Merger.bat
+window	0.490	
+window	0.518	
+window	0.524	======================================================================
+window	0.525	  CSV MERGER
+window	0.526	======================================================================
+window	0.600	
+window	0.637	Drag a folder into this window and press Enter...
+window	0.665	(or type the path manually)
+window	0.736	
+window	0.743	Type 'exit' to quit
+window	0.794	
+window	0.820	----------------------------------------------------------------------
+window	0.838	
+window	0.845	Folder path: 
+window	2.346	Folder path: orders
+window	2.498	
+window	2.498	======================================================================
+window	2.499	  SCANNING FOLDER...
+window	2.499	======================================================================
+window	2.517	
+window	2.526	Folder: orders
+window	2.546	
+window	2.616	[1] orders_2026-01.csv
+window	2.617	[2] orders_2026-02.csv
+window	2.617	[3] orders_2026-03.csv
+window	2.618	[4] orders_2026-04.csv
+window	2.618	[5] orders_2026-05.csv
+window	2.619	[6] orders_2026-06.csv
+window	2.619	[7] orders_2026-07.csv
+window	2.620	[8] orders_2026-08.csv
+window	2.620	[9] orders_2026-09.csv
+window	2.620	[10] orders_2026-10.csv
+window	2.621	[11] orders_2026-11.csv
+window	2.621	[12] orders_2026-12.csv
+window	2.639	
+window	2.642	----------------------------------------------------------------------
+window	2.660	
+window	2.664	======================================================================
+window	2.665	  *** YOU ARE ABOUT TO MERGE ALL THESE FILES INTO ONE ***
+window	2.666	======================================================================
+window	2.682	
+window	2.683	  Total CSV files found: 12
+window	2.698	
+window	2.698	  All files will be combined into a single mega CSV file
+window	2.699	  with one header and all data rows merged together.
+window	2.713	
+window	2.714	----------------------------------------------------------------------
+window	2.732	
+window	2.733	Continue with merge? (Y/N): 
+window	3.974	Continue with merge? (Y/N): Y
+window	3.991	
+window	4.011	======================================================================
+window	4.034	  STARTING MERGE...
+window	4.066	======================================================================
+window	4.089	
+window	5.087	[*] Found 12 CSV files in directory
+window	5.087	
+window	5.087	[*] Starting merge operation...
+window	5.087	[*] Total files to process: 12
+window	5.087	
+window	5.088	[1/12] Processing: orders_2026-01.csv
+window	5.088	    [+] Header: order_id, date, store, item, qty...
+window	5.775	    [+] Added 100000 rows
+window	5.775	[2/12] Processing: orders_2026-02.csv
+window	6.541	    [+] Added 100000 rows
+window	6.541	[3/12] Processing: orders_2026-03.csv
+window	7.317	    [+] Added 100000 rows
+window	7.317	[4/12] Processing: orders_2026-04.csv
+window	8.954	    [+] Added 100000 rows
+window	8.954	[5/12] Processing: orders_2026-05.csv
+window	9.695	    [+] Added 100000 rows
+window	9.695	[6/12] Processing: orders_2026-06.csv
+window	10.499	    [+] Added 100000 rows
+window	10.499	[7/12] Processing: orders_2026-07.csv
+window	11.197	    [+] Added 100000 rows
+window	11.197	[8/12] Processing: orders_2026-08.csv
+window	11.921	    [+] Added 100000 rows
+window	11.921	[9/12] Processing: orders_2026-09.csv
+window	12.880	    [+] Added 100000 rows
+window	12.882	[10/12] Processing: orders_2026-10.csv
+window	13.718	    [+] Added 100000 rows
+window	13.718	[11/12] Processing: orders_2026-11.csv
+window	14.473	    [+] Added 100000 rows
+window	14.473	[12/12] Processing: orders_2026-12.csv
+window	15.231	    [+] Added 100000 rows
+window	15.231	
+window	15.231	======================================================================
+window	15.231	   *** MERGE COMPLETE! ***
+window	15.231	======================================================================
+window	15.231	
+window	15.231	   >>> Files processed: 12/12
+window	15.231	   >>> Total rows merged: 1200000
+window	15.231	   >>> Output file: C:\Users\Public\csv-merger-demo\merge_vault\20261211_1239\MERGED_ALL.csv
+window	15.231	
+window	15.231	======================================================================
+window	15.288	
+window	15.289	======================================================================
+window	15.299	  *** MERGE COMPLETE ***
+window	15.300	======================================================================
+window	15.373	
+window	15.466	  >>>  ALL FILES MERGED SUCCESSFULLY  <<<
+window	15.647	
+window	15.657	  Output: merge_vault\20261211_1239\
+window	15.689	  Files: 12
+window	15.724	
+window	15.727	  Made with love by ringmast4r <3
+window	15.756	
+window	15.757	======================================================================
+window	15.782	
+window	15.785	----------------------------------------------------------------------
+window	15.788	What next?
+window	15.806	
+window	15.807	  1. Merge ANOTHER folder
+window	15.807	  2. Exit
+window	15.827	
+window	15.827	Enter choice (1-2): 
+window	17.830	Enter choice (1-2): 2
+window	17.921	
+window	17.921	Goodbye
+linux	0.000	./convert.sh orders
+linux	0.140	
+linux	0.140	[0;34m======================================================================
+linux	0.140	  CSV MERGER
+linux	0.140	======================================================================[0m
+linux	0.140	
+linux	0.141	[0;32mDetected: FOLDER[0m
+linux	0.141	
+linux	0.152	
+linux	0.153	[1;33m======================================================================
+linux	0.153	  *** YOU ARE ABOUT TO MERGE ALL THESE FILES INTO ONE ***
+linux	0.153	======================================================================[0m
+linux	0.153	
+linux	0.153	  Total CSV files found: 12
+linux	0.153	
+linux	0.153	  All files will be combined into a single mega CSV file
+linux	0.153	  with one header and all data rows merged together.
+linux	0.153	
+linux	0.153	----------------------------------------------------------------------
+linux	0.153	
+linux	0.153	Continue with merge? (Y/N): 
+linux	1.153	Continue with merge? (Y/N): y
+linux	1.154	
+linux	1.278	[*] Found 12 CSV files in directory
+linux	1.278	
+linux	1.278	[*] Starting merge operation...
+linux	1.278	[*] Total files to process: 12
+linux	1.278	
+linux	1.278	[1/12] Processing: orders_2026-01.csv
+linux	1.279	    [+] Header: order_id, date, store, item, qty...
+linux	1.288	    [+] Added 1500 rows
+linux	1.289	[2/12] Processing: orders_2026-02.csv
+linux	1.304	    [+] Added 1500 rows
+linux	1.304	[3/12] Processing: orders_2026-03.csv
+linux	1.319	    [+] Added 1500 rows
+linux	1.319	[4/12] Processing: orders_2026-04.csv
+linux	1.328	    [+] Added 1500 rows
+linux	1.328	[5/12] Processing: orders_2026-05.csv
+linux	1.340	    [+] Added 1500 rows
+linux	1.340	[6/12] Processing: orders_2026-06.csv
+linux	1.352	    [+] Added 1500 rows
+linux	1.352	[7/12] Processing: orders_2026-07.csv
+linux	1.361	    [+] Added 1500 rows
+linux	1.361	[8/12] Processing: orders_2026-08.csv
+linux	1.372	    [+] Added 1500 rows
+linux	1.389	[9/12] Processing: orders_2026-09.csv
+linux	1.389	    [+] Added 1500 rows
+linux	1.389	[10/12] Processing: orders_2026-10.csv
+linux	1.396	    [+] Added 1500 rows
+linux	1.396	[11/12] Processing: orders_2026-11.csv
+linux	1.407	    [+] Added 1500 rows
+linux	1.407	[12/12] Processing: orders_2026-12.csv
+linux	1.415	    [+] Added 1500 rows
+linux	1.415	
+linux	1.415	======================================================================
+linux	1.415	   *** MERGE COMPLETE! ***
+linux	1.415	======================================================================
+linux	1.415	
+linux	1.415	   >>> Files processed: 12/12
+linux	1.415	   >>> Total rows merged: 18000
+linux	1.415	   >>> Output file: /tmp/csv-merger-demo/merge_vault/20261211_004009/MERGED_ALL.csv
+linux	1.415	
+linux	1.415	======================================================================
+linux	1.436	
+linux	1.436	[0;32m======================================================================
+linux	1.436	  *** MERGE COMPLETE! ***
+linux	1.436	======================================================================[0m
+linux	1.436	
+linux	1.436	✓ Output saved to: merge_vault/20261211_004009/
+linux	1.436	
+linux	1.436	   Made with love by ringmast4r <3
+linux	1.436	
+linux	1.436	Done!
+linux	0.000	find merge_vault -type f
+linux	0.005	merge_vault/20261211_004009/MERGED_ALL.csv
+linux	0.000	wc -l < merge_vault/*/MERGED_ALL.csv
+linux	0.003	18001

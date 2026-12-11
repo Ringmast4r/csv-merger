@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-11",
+  "files": 12,
+  "rows_each": 100000,
+  "big_rows_each": 500000,
+  "python": "3.13.17",
+  "system": "Windows 10",
+  "big_bytes_in": 344799296,
+  "big_bytes_out": 344798779,
+  "big_seconds": 63.448,
+  "big_peak_memory": 14184448,
+  "window_vault": [
+    "merge_vault/20261211_1239/MERGED_ALL.csv"
+  ],
+  "linux": "Ubuntu 24.04.4 LTS",
+  "linux_python": "3.12.3",
+  "linux_wsl": true
+}

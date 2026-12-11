@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CSV // Merger: the README tiles</title>
+<!-- One tile for each thing the tool does, and the strip at the foot. capture_tiles.py photographs them at 2x on a transparent page.
+     Nothing in the windows is typed here by hand:
+       runs.tsv    what the tool printed in real runs, written by record_runs.py. A window shows lines of one part of it.
+                   data-pick is a list of [where to start, how many lines]; "..." stands where lines are left out.
+                   data-tight leaves out the empty lines as well.
+       runs.json   what record_runs.py measured: bytes, seconds, memory. The numbers in the chips and the two bars come from it. -->
+<style>
+  @font-face { font-family: 'Cinzel Decorative'; font-weight: 700; src: url(vendor/fonts/CinzelDecorative-Bold.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 400; src: url(vendor/fonts/DMMono-Regular.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 500; src: url(vendor/fonts/DMMono-Medium.ttf); }
+  :root { --accent: #75273E; --rose: #e2567f; --hot: #ff8fb3; --ink: #f6ecf0; --soft: #d0bcc5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px; width: 1240px; background: #000; color: var(--ink); font: 400 16px/1.6 'DM Mono', monospace; display: grid; gap: 24px; }
+  .tile { position: relative; width: 1200px; height: 400px; overflow: hidden; border-radius: 26px; border: 1.5px solid rgba(226,86,127,.40);
+    background: radial-gradient(620px 300px at var(--gx, 70%) 74%, rgba(190,60,100,.36), transparent 72%), linear-gradient(180deg, #0a0507 0%, #180a11 62%, #0b0508 100%); }
+  .tile canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .text { position: absolute; left: 50px; top: 0; bottom: 0; width: 478px; display: flex; flex-direction: column; justify-content: center; z-index: 3; }
+  .flip .text { left: auto; right: 44px; }
+  .no { font-weight: 500; font-size: 14px; line-height: 1; letter-spacing: .20em; color: var(--hot); }
+  .no b { font-weight: 500; color: var(--soft); padding: 0 .15em; }
+  h3 { margin: 16px 0 14px; font: 700 35px/1.10 'Cinzel Decorative', serif; letter-spacing: .01em; color: #fff; text-shadow: 0 0 26px rgba(226,86,127,.75), 0 2px 0 rgba(0,0,0,.5); }
+  p { margin: 0; color: var(--soft); font-size: 15.5px; line-height: 1.58; letter-spacing: -.012em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chips span { font-weight: 500; font-size: 13px; line-height: 1; padding: 8px 11px; border-radius: 7px; color: #ffd9e5; background: rgba(226,86,127,.14); border: 1px solid rgba(226,86,127,.66); white-space: nowrap; }
+  .stage { position: absolute; right: 22px; top: 0; bottom: 0; width: 640px; perspective: 1500px; perspective-origin: 50% 45%; z-index: 2; }
+  .flip .stage { right: auto; left: 22px; }
+  .win { position: absolute; border-radius: 12px; overflow: hidden; background: #0d0709; transform: rotateX(4deg) rotateY(-11deg);
+    box-shadow: 0 0 0 1.5px rgba(244,128,166,.42), 0 44px 50px -22px #000, 0 0 90px -14px rgba(226,86,127,.72); }
+  .flip .win { transform: rotateX(4deg) rotateY(11deg); }
+  .win.back { filter: brightness(.74); }
+  .bar { height: 28px; display: flex; align-items: center; gap: 7px; padding: 0 12px; background: linear-gradient(180deg, #2b131c, #1b0c12); border-bottom: 1px solid rgba(244,128,166,.22); }
+  .bar i { width: 9px; height: 9px; border-radius: 50%; background: #4a2835; flex: none; }
+  .bar i:first-child { background: var(--rose); box-shadow: 0 0 7px var(--rose); }
+  .bar span { margin-left: 8px; font-weight: 500; font-size: 11.5px; line-height: 1; color: #e6bccb; white-space: nowrap; }
+  pre { margin: 0; padding: 12px 14px 14px; font: 400 10.8px/1.50 'DM Mono', monospace; color: #f1e4ea; white-space: pre; overflow: hidden; }
+  pre u { text-decoration: none; color: var(--hot); }
+  pre b { font-weight: 500; color: #fff; }
+  pre s { text-decoration: none; color: #7fe0a2; }
+  pre i { font-style: normal; color: #8c7480; }
+  .meter { padding: 16px 18px 18px; }
+  .meter div { font-size: 11.5px; line-height: 1; color: var(--soft); white-space: nowrap; }
+  .meter div b { font-weight: 500; color: #fff; }
+  .meter span { display: block; height: 20px; margin: 8px 0 15px; border-radius: 5px; background: linear-gradient(90deg, #75273E, #e2567f); box-shadow: 0 0 18px rgba(226,86,127,.55); }
+  .meter span.small { margin-bottom: 0; min-width: 3px; background: #7fe0a2; box-shadow: 0 0 14px rgba(127,224,162,.6); }
+  .win::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255,255,255,.09), transparent 32%); pointer-events: none; }
+  .foot { position: relative; width: 1200px; height: 190px; overflow: hidden; border-radius: 26px; border: 1.5px solid rgba(226,86,127,.40);
+    background: radial-gradient(520px 170px at 24% 82%, rgba(190,60,100,.42), transparent 72%), linear-gradient(180deg, #0a0507 0%, #180a11 70%, #0b0508 100%); }
+  .foot canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .foot img { position: absolute; left: 118px; top: 14px; height: 162px; z-index: 2; }
+  .foot div { position: absolute; left: 486px; right: 40px; top: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; }
+  .foot strong { font: 700 32px/1 'Cinzel Decorative', serif; letter-spacing: .03em; color: #fff; text-shadow: 0 0 24px rgba(226,86,127,.85); white-space: nowrap; }
+  .foot strong em { font-style: normal; color: var(--hot); padding: 0 .1em; }
+  .foot small { margin-top: 17px; font-weight: 500; font-size: 13px; line-height: 1; letter-spacing: .15em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+  .foot small em { font-style: normal; color: var(--hot); padding: 0 .35em; }
+</style>
+</head>
+<body>
+
+<section class="tile" id="tile-one-header">
+  <div class="text">
+    <div class="no">01 <b>//</b> one_header</div>
+    <h3>One header, every row</h3>
+    <p>The first file gives the header. From every file after it the first line is left out, and every other row is kept, in order.</p>
+    <div class="chips"><span data-fact="files"></span><span>1 header out</span><span data-fact="lines"></span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 22px; top: 30px; width: 600px"><div class="bar"><i></i><i></i><i></i><span>before and after</span></div>
+      <pre data-part="look" data-pick='[["^.head -3 orders/orders_2026-01", 16]]' style="font-size: 10.6px"></pre></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-whole-folder">
+  <div class="text">
+    <div class="no">02 <b>//</b> whole_folder</div>
+    <h3>A whole folder at once</h3>
+    <p>Point it at a folder with <b style="color:#fff;font-weight:500">-d</b>. It takes every .csv in it, in name order, and says what it is doing as it goes.</p>
+    <div class="chips"><span data-fact="files"></span><span data-fact="rows"></span><span>-d folder</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 14px; top: 44px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>one folder, twelve months</span></div>
+      <pre data-part="merge" data-pick='[["^.python", 9], ["Files processed", 3]]'></pre></div>
+  </div>
+</section>
+
+<section class="tile" id="tile-subfolders">
+  <div class="text">
+    <div class="no">03 <b>//</b> subfolders</div>
+    <h3>And the folders inside</h3>
+    <p>With <b style="color:#fff;font-weight:500">--recursive</b> it also goes into the folders inside that folder. Here: four quarters, three months in each.</p>
+    <div class="chips"><span>--recursive</span><span>4 folders</span><span data-fact="small"></span></div>
+  </div>
+  <div class="stage">
+    <div class="win back" style="left: 22px; top: 16px; width: 430px"><div class="bar"><i></i><i></i><i></i><span>what is in the folder</span></div>
+      <pre data-part="recursive" data-pick='[["^.ls by_quarter", 7], ["q4/orders_2026-12", 1]]' style="font-size: 10px"></pre></div>
+    <div class="win" style="left: 120px; top: 206px; width: 506px"><div class="bar"><i></i><i></i><i></i><span>all four in one go</span></div>
+      <pre data-part="recursive" data-pick='[["^.python", 3], ["Files processed", 3]]' style="font-size: 10.4px"></pre></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-named-files">
+  <div class="text">
+    <div class="no">04 <b>//</b> named_files</div>
+    <h3>Or name the files yourself</h3>
+    <p>List them in the order you want them. The first one named gives the header. A file named twice is taken once.</p>
+    <div class="chips"><span>3 names</span><span>2 files</span><span>650 rows</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 14px; top: 50px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>south, then north, then south again</span></div>
+      <pre data-part="files" data-pick='[["^.python", 9], ["Files processed", 3]]' style="font-size: 10.5px"></pre></div>
+  </div>
+</section>
+
+<section class="tile" id="tile-windows">
+  <div class="text">
+    <div class="no">05 <b>//</b> windows</div>
+    <h3>Windows: a window that asks</h3>
+    <p>Double-click CSV Merger.bat and drag a folder in. It lists what it found and waits for your Y. The result goes into a folder named for the date and the time.</p>
+    <div class="chips"><span>double-click</span><span>asks first</span><span>merge_vault</span></div>
+  </div>
+  <div class="stage">
+    <div class="win back" style="left: 22px; top: 14px; width: 470px"><div class="bar"><i></i><i></i><i></i><span>CSV Merger.bat</span></div>
+      <pre data-part="window" data-pick='[["^={20,}$", 12]]' style="font-size: 10px"></pre></div>
+    <div class="win" style="left: 164px; top: 196px; width: 462px"><div class="bar"><i></i><i></i><i></i><span>the same window, a moment later</span></div>
+      <pre data-part="window" data-pick='[["^Continue with merge", 1], ["^  \\*\\*\\* MERGE COMPLETE \\*\\*\\*$", 7]]' style="font-size: 10px"></pre></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-linux">
+  <div class="text">
+    <div class="no">06 <b>//</b> linux</div>
+    <h3>Linux: one line in a terminal</h3>
+    <p>convert.sh counts the files, asks, merges, and keeps every result in a dated folder of its own. Recorded here on <span data-fact="linux"></span>.</p>
+    <div class="chips"><span>./convert.sh folder</span><span>asks first</span><span>merge_vault/</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 14px; top: 22px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>a terminal on Linux</span></div>
+      <pre data-part="linux" data-tight data-pick='[["^.\\./convert", 7], ["Total CSV files found", 8], ["Output saved to", 9]]' style="font-size: 10.2px; line-height: 1.44"></pre></div>
+  </div>
+</section>
+
+<section class="tile" id="tile-big-files">
+  <div class="text">
+    <div class="no">07 <b>//</b> big_files</div>
+    <h3>Row by row, so size does not matter</h3>
+    <p>It never holds a file in memory: it reads a row and writes it. So the memory it needs does not grow with the files.</p>
+    <div class="chips"><span data-fact="big-rows"></span><span data-fact="big-size"></span><span data-fact="big-memory"></span><span data-fact="big-seconds"></span></div>
+  </div>
+  <div class="stage">
+    <div class="win back" style="left: 22px; top: 22px; width: 560px"><div class="bar"><i></i><i></i><i></i><span>twelve large files</span></div>
+      <pre data-part="big" data-pick='[["^.python", 1], ["Processing: orders_2026-11", 4], ["Files processed", 3]]' style="font-size: 10.4px"></pre></div>
+    <div class="win" style="left: 120px; top: 222px; width: 506px"><div class="bar"><i></i><i></i><i></i><span>measured during that run</span></div>
+      <div class="meter"><div>went through: <b data-fact="big-size"></b></div><span></span><div>memory in use, at the most: <b data-fact="big-memory-short"></b></div><span class="small" id="memory-bar"></span></div></div>
+  </div>
+</section>
+
+<section class="foot" id="foot">
+  <img id="cut" alt="">
+  <div><strong>CSV<em>//</em>Merger</strong><small>Ringmast4r<em>·</em>many files in<em>·</em>one file out</small></div>
+</section>
+
+<script type="module">
+  import { paint } from './paint.js';
+
+  // the picture behind every tile: the lines of a table, and commas in the air
+  const rand = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  document.querySelectorAll('.tile, .foot').forEach((tile, k) => {
+    const foot = tile.className === 'foot', W = 1200, H = tile.offsetHeight, c = document.createElement('canvas'), x = c.getContext('2d'), r = rand(90 + k * 7);
+    const gx = foot ? 0.24 : tile.classList.contains('flip') ? 0.30 : 0.70;
+    tile.style.setProperty('--gx', gx * 100 + '%');
+    c.width = W * 2; c.height = H * 2; x.scale(2, 2); tile.prepend(c);
+    x.lineWidth = 1;
+    for (let i = -9; i <= 9; i++) {                                 // rows and columns, fading away from the middle of the light
+      const a = 0.20 * (1 - Math.abs(i) / 10) ** 1.5, px = W * gx + i * 88 + 0.5, py = H * 0.80 + i * 30 + 0.5;
+      const fade = (x0, y0, x1, y1) => { const g = x.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, 'rgba(226,86,127,0)'); g.addColorStop(0.5, `rgba(226,86,127,${a})`); g.addColorStop(1, 'rgba(226,86,127,0)'); return g; };
+      x.strokeStyle = fade(0, H * 0.80 - 300, 0, H * 0.80 + 300); x.beginPath(); x.moveTo(px, 0); x.lineTo(px, H); x.stroke();
+      x.strokeStyle = fade(W * gx - 560, 0, W * gx + 560, 0); x.beginPath(); x.moveTo(0, py); x.lineTo(W, py); x.stroke();
+    }
+    for (let i = 0; i < (foot ? 34 : 60); i++) {
+      const px = W * (gx + (r() + r() - 1) * 0.62), py = H * (0.05 + 0.92 * r()), s = 0.22 + 0.5 * r() ** 2;
+      x.save(); x.translate(px, py); x.scale(s, s); x.fillStyle = `rgba(255,${150 + 80 * r()},${185 + 60 * r()},${0.20 + 0.55 * r()})`;
+      x.beginPath(); x.arc(0, 0, 5, 0, Math.PI * 2); x.fill();
+      x.beginPath(); x.moveTo(4.9, -1); x.quadraticCurveTo(6, 9, -4, 14); x.quadraticCurveTo(2, 8, 0.5, 3.5); x.closePath(); x.fill();
+      x.restore();
+    }
+  });
+
+  // the windows: lines of the recorded runs, coloured but not changed
+  const parts = {};
+  for (const l of (await (await fetch('runs.tsv')).text()).replace(/\n$/, '').split('\n')) {
+    const [part, , text] = l.split('\t'), lines = parts[part] ||= [];
+    if (text === '\x0c') continue;
+    if (text[0] === '\x04') lines[lines.length - 1] = text.slice(1); else lines.push(text);
+  }
+  for (const pre of document.querySelectorAll('pre[data-pick]')) {
+    const lines = parts[pre.dataset.part], tight = 'tight' in pre.dataset, shown = [];
+    paint.reset();
+    const html = lines.map(paint);                                  // every line in turn, so a colour that runs over lines is right
+    let at = 0;
+    for (const [from, count] of JSON.parse(pre.dataset.pick)) {
+      const start = lines.findIndex((l, i) => i >= at && new RegExp(from).test(l));
+      if (start < 0) throw new Error(pre.dataset.part + ': no line matches ' + from);
+      if (shown.length && start > at) shown.push('<i>...</i>');
+      at = Math.min(lines.length, start + count);
+      for (let i = start; i < at; i++) if (!tight || lines[i].trim()) shown.push(html[i]);
+    }
+    pre.innerHTML = shown.join('\n');
+  }
+
+  // the numbers: counted from the recording and read from runs.json
+  const facts = await (await fetch('runs.json')).json(), n = v => v.toLocaleString('en-US'), mb = v => (v / 1e6).toFixed(1) + ' MB';
+  const merged = +parts.merge.find(l => l.includes('Total rows merged')).match(/(\d+)$/)[1], small = +parts.recursive.find(l => l.includes('Total rows merged')).match(/(\d+)$/)[1];
+  if (merged !== facts.files * facts.rows_each || parts.look && +parts.look[parts.look.length - 1] !== merged + 1) throw new Error('the counts do not agree');
+  const words = {
+    files: facts.files + ' files in', rows: n(merged) + ' rows', lines: n(merged + 1) + ' lines', small: `${facts.files} files, ${n(small)} rows`, linux: facts.linux.replace(/(\d+\.\d+)\.\d+ LTS/, '$1'),
+    'big-rows': n(facts.files * facts.big_rows_each) + ' rows', 'big-size': mb(facts.big_bytes_out), 'big-memory': mb(facts.big_peak_memory) + ' of memory at most', 'big-memory-short': mb(facts.big_peak_memory),
+    'big-seconds': Math.round(facts.big_seconds) + ' seconds',
+  };
+  for (const e of document.querySelectorAll('[data-fact]')) e.textContent = words[e.dataset.fact];
+  document.getElementById('memory-bar').style.width = (100 * facts.big_peak_memory / facts.big_bytes_out).toFixed(2) + '%';
+
+  // nothing may be cut off: the capture stops when a text is wider than its window or a window ends below its tile
+  window.tooBig = () => [...document.querySelectorAll('pre')].filter(p => p.scrollWidth > p.clientWidth + 1)
+    .map(p => p.textContent.slice(0, 50) + ': ' + p.scrollWidth + ' > ' + p.clientWidth)
+    .concat([...document.querySelectorAll('.tile .win')].filter(w => w.offsetTop + w.offsetHeight > 392).map(w => w.closest('.tile').id + ': window ends at ' + (w.offsetTop + w.offsetHeight)));
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

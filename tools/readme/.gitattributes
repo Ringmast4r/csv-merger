@@ -1,0 +1,3 @@
+# The recording and the pages that read it need LF line ends on every system: runs.tsv is split at LF.
+* text=auto eol=lf
+*.ttf binary
